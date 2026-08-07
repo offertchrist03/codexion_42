@@ -6,12 +6,12 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/05 11:44:15 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/05 11:45:29 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/07 11:39:26 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef COLORS
-# define COLORS
+#ifndef COLORS_H
+# define COLORS_H
 
 # define COLOR_RESET "\033[0m"
 # define COLOR_BLACK "\033[0;30m"

@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/10 09:54:27 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 10:41:19 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/07 13:40:21 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,14 @@ static int	destroy_coders(t_coder **coders, int n)
 	i = 0;
 	while (i < n)
 	{
+		pthread_mutex_destroy(&(*coders)[i].coder_mutex);
 		(*coders)[i].first = NULL;
 		(*coders)[i].second = NULL;
 		(*coders)[i].sim = NULL;
 		i++;
 	}
 	free((*coders));
+	*coders = NULL;
 	return (SUCCESS);
 }
 
@@ -47,6 +49,7 @@ static int	destroy_dongles(t_dongle **dongles, int n)
 		i++;
 	}
 	free((*dongles));
+	*dongles = NULL;
 	return (SUCCESS);
 }
 
@@ -57,6 +60,7 @@ int	destroy_simulation(t_sim *sim)
 	pthread_mutex_destroy(&sim->sim_mutex);
 	pthread_mutex_destroy(&sim->print_mutex);
 	pthread_mutex_destroy(&sim->time_mutex);
+	pthread_cond_destroy(&sim->sim_cond);
 	if (sim->coders)
 		destroy_coders(&sim->coders, sim->arg->number_of_coders);
 	if (sim->dongles)

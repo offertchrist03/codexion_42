@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 14:12:25 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 10:59:15 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/07 14:04:01 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ int	main(int argc, char **argv)
 	if (!init_simulation(&sim, args))
 		log_error(1, "Error during init simulation.");
 	print_arguments(&sim, args);
+	launch_simulation(&sim);
 	print_coders(&sim);
 	destroy_simulation(&sim);
 	return (NONE);

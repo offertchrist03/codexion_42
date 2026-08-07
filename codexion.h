@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 16:37:22 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 10:57:45 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/07 14:21:37 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # include <unistd.h>
 
 # include "colors.h"
+# include "log.h"
 
 # define FAIL -1
 # define NONE 0
@@ -79,12 +80,13 @@ struct						s_dongle
 struct						s_coder
 {
 	int						id;
-	pthread_t				coder_thread;
+	pthread_t				thread;
 	pthread_mutex_t			coder_mutex;
 	t_dongle				*first;
 	t_dongle				*second;
 	int						compile_count;
 	long long				last_compile_start;
+	long long				deadline;
 	t_sim					*sim;
 };
 
@@ -104,6 +106,7 @@ struct						s_sim
 	pthread_mutex_t			print_mutex;
 	pthread_mutex_t			sim_mutex;
 	pthread_mutex_t			time_mutex;
+	pthread_cond_t			sim_cond;
 	t_coder					*coders;
 	t_dongle				*dongles;
 };
@@ -111,6 +114,8 @@ struct						s_sim
 // log
 void	log_coder(t_coder *coder, char *s);
 void	log_error(int show_usage, const char *s);
+
+void	log_text(t_sim *sim, int hide_time, char *s, int color);
 void	show_dongle(t_sim *sim, t_dongle *dongle);
 void	show_coder(t_coder *coder, pthread_mutex_t *print_mutex);
 void	print_coders(t_sim *sim);
@@ -133,5 +138,29 @@ int	destroy_simulation(t_sim *sim);
 // parser
 t_arguments	*parser(int argc, char **argv);
 
+// heap
+int	has_heap_priority(t_dongle *dongle, t_coder *coder);
+void	heap_pop(t_dongle *dongle);
+void	heap_pop_coder(t_dongle *dongle, t_coder *coder);
+void	heap_push(t_dongle *dongle, t_coder *coder, t_sim *sim);
+int	is_deadlock_case(t_sim *sim);
+
+// dongle
+void	lock_dongles(t_coder *coder);
+void	unlock_dongles(t_coder *coder);
+int	acquire_dongles(t_coder *coder, t_sim *sim);
+
+// coder
+int has_finished(t_coder *coder);
+int has_burned(t_coder *coder);
+void	push_coders(t_sim *sim);
+void action_coder(t_coder *coder);
+void *coder_routine(void *arg);
+
+// thread
+int get_status(t_sim *sim);
+void set_status(t_sim *sim, int status);
+void *monitor_routine(void *arg);
+int launch_simulation(t_sim *sim);
 
 #endif

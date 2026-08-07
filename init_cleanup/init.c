@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 11:39:39 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 10:54:48 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/07 14:24:35 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,8 @@ static t_coder	*gen_coders(t_sim *sim, t_arguments *arg)
 		coders[i].second = NULL;
 		coders[i].compile_count = 0;
 		coders[i].last_compile_start = 0;
-		coders[i].coder_thread = 0;
+		coders[i].deadline = arg->burnout;
+		coders[i].thread = 0;
 		coders[i].sim = sim;
 		pthread_mutex_init(&coders[i].coder_mutex, NULL);
 		i++;
@@ -48,7 +49,7 @@ static t_dongle	*gen_dongles(t_sim *sim, t_arguments *arg)
 	i = 0;
 	while (i < arg->number_of_coders)
 	{
-		dongles[i].id = i + 1;
+		dongles[i].id = i;
 		dongles[i].is_held = FALSE;
 		dongles[i].available_at = 0;
 		dongles[i].heap[0] = NULL;
@@ -69,6 +70,8 @@ int	init_simulation(t_sim *sim, t_arguments *arg)
 	sim->status = PAUSED;
 	pthread_mutex_init(&sim->sim_mutex, NULL);
 	pthread_mutex_init(&sim->print_mutex, NULL);
+	pthread_mutex_init(&sim->time_mutex, NULL);
+	pthread_cond_init(&sim->sim_cond, NULL);
 	sim->coders = gen_coders(sim, arg);
 	sim->dongles = gen_dongles(sim, arg);
 	if (!sim->coders || !sim->dongles)
@@ -83,5 +86,6 @@ int	init_simulation(t_sim *sim, t_arguments *arg)
 		sim->coders[i].second = &sim->dongles[(i + 1) % arg->number_of_coders];
 		i++;
 	}
+	push_coders(sim);
 	return (SUCCESS);
 }

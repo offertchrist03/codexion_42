@@ -5,20 +5,21 @@
 #                                                      +:+ +:+         +:+     #
 #   By: christoffert <christoffert@student.42antanana+#+  +:+       +#+        #
 #                                                  +#+#+#+#+#+   +#+           #
-#   Created: 0026/06/04 16:18:14 by #+#                 #+#    #+#             #
-#   Updated: 2026/08/07 10:58:33 by christoffert       ###   ########.fr       #
+#   Created: 0026/06/04 16:18:14 by #                   #+#    #+#             #
+#   Updated: 2026/08/07 14:15:53 by christoffert       ###   ########.fr       #
 #                                                                              #
 # **************************************************************************** #
 
 NAME=	codexion
 
-CC=		cc -pthread -g
+CC=		cc -pthread -g -fsanitize=thread
 FLAGS=	-Wall -Wextra -Werror
 RM=		rm -rf
 
 SRCS= \
 ./main.c \
 ./heap/heap.c \
+./heap/deadlock.c \
 ./init_cleanup/init.c \
 ./init_cleanup/cleanup.c \
 ./log/log_test.c \
@@ -26,6 +27,11 @@ SRCS= \
 ./sim/thread.c \
 ./sim/monitor.c \
 ./sim/setter_getter.c \
+./coder/action.c \
+./coder/routine.c \
+./coder/coder_helper.c \
+./dongle/lock_dongles.c \
+./dongle/dongle_helper.c \
 ./parser/parser.c \
 ./utils/utils.c \
 ./utils/time.c \
