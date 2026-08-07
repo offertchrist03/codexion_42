@@ -12,18 +12,17 @@
 
 #include "../codexion.h"
 
-int launch_simulation(t_sim *sim)
+int	launch_simulation(t_sim *sim)
 {
-	int i;
-	t_coder *coders;
+	int		i;
+	t_coder	*coders;
 
 	pthread_create(&sim->monitor_thread, NULL, monitor_routine, sim);
 	coders = sim->coders;
 	i = 0;
 	while (i < sim->arg->number_of_coders)
 	{
-		pthread_create(&coders[i].thread, NULL,
-			coder_routine, &coders[i]);
+		pthread_create(&coders[i].thread, NULL, coder_routine, &coders[i]);
 		i++;
 	}
 	pthread_join(sim->monitor_thread, NULL);

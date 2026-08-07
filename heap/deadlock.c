@@ -15,7 +15,7 @@
 int	is_deadlock_case(t_sim *sim)
 {
 	int	i;
-	int count;
+	int	count;
 
 	i = 0;
 	count = 0;

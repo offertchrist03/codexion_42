@@ -15,8 +15,8 @@
 
 void	push_coders(t_sim *sim)
 {
-	t_coder *coders;
-	int	i;
+	t_coder	*coders;
+	int		i;
 
 	coders = sim->coders;
 	i = 0;
@@ -42,9 +42,9 @@ void	push_coders(t_sim *sim)
 	return ;
 }
 
-int has_finished(t_coder *coder)
+int	has_finished(t_coder *coder)
 {
-	int finish;
+	int	finish;
 
 	finish = FALSE;
 	pthread_mutex_lock(&coder->coder_mutex);
@@ -54,9 +54,9 @@ int has_finished(t_coder *coder)
 	return (finish);
 }
 
-int has_burned(t_coder *coder)
+int	has_burned(t_coder *coder)
 {
-	int burned;
+	int	burned;
 
 	burned = FALSE;
 	pthread_mutex_lock(&coder->coder_mutex);
@@ -66,9 +66,9 @@ int has_burned(t_coder *coder)
 	return (burned);
 }
 
-int get_compile(t_coder *coder)
+int	get_compile(t_coder *coder)
 {
-	int compile;
+	int	compile;
 
 	compile = 0;
 	pthread_mutex_lock(&coder->coder_mutex);

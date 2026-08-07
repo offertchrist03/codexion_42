@@ -6,23 +6,22 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 15:02:37 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 16:11:36 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/07 16:53:42 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../codexion.h"
 
-int check_burnout(t_sim *sim)
+int	check_burnout(t_sim *sim)
 {
-	t_coder *coders;
-	int i;
+	t_coder	*coders;
+	int		i;
 
 	i = 0;
 	coders = sim->coders;
 	while (i < sim->arg->number_of_coders)
 	{
-		if (has_burned(&coders[i]) == TRUE
-			&& has_finished(&coders[i]) == FALSE)
+		if (has_burned(&coders[i]) == TRUE && has_finished(&coders[i]) == FALSE)
 		{
 			log_coder(&coders[i], BURNOUT);
 			set_status(sim, STOPPED);
@@ -34,10 +33,10 @@ int check_burnout(t_sim *sim)
 	return (FALSE);
 }
 
-int check_finished(t_sim *sim)
+int	check_finished(t_sim *sim)
 {
-	t_coder *coders;
-	int i;
+	t_coder	*coders;
+	int		i;
 
 	i = 0;
 	coders = sim->coders;
@@ -52,25 +51,22 @@ int check_finished(t_sim *sim)
 	return (TRUE);
 }
 
-void *monitor_routine(void *arg)
+void	*monitor_routine(void *arg)
 {
-	t_sim *sim;
+	t_sim	*sim;
 
 	sim = (t_sim *)arg;
-
-	// start simulation
 	pthread_mutex_lock(&sim->sim_mutex);
 	sim->status = RUNNING;
 	pthread_cond_broadcast(&sim->sim_cond);
 	pthread_mutex_unlock(&sim->sim_mutex);
-
 	log_text(sim, 1, "You can pass !", SUCCESS);
 	while (get_status(sim) == RUNNING)
 	{
 		if (check_finished(sim) == TRUE)
-			break;
+			break ;
 		if (check_burnout(sim) == TRUE)
-			break;
+			break ;
 		busy_sleep(MS_IN_US);
 	}
 	return (NULL);

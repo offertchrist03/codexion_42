@@ -12,7 +12,7 @@
 
 #include "../codexion.h"
 
-int is_numeric(char *s)
+int	is_numeric(char *s)
 {
 	int	i;
 

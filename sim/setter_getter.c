@@ -12,9 +12,9 @@
 
 #include "../codexion.h"
 
-int get_status(t_sim *sim)
+int	get_status(t_sim *sim)
 {
-	int status;
+	int	status;
 
 	if (!sim)
 		return (STOPPED);
@@ -24,10 +24,10 @@ int get_status(t_sim *sim)
 	return (status);
 }
 
-void set_status(t_sim *sim, int status)
+void	set_status(t_sim *sim, int status)
 {
 	if (!sim)
-		return;
+		return ;
 	pthread_mutex_lock(&sim->sim_mutex);
 	sim->status = status;
 	pthread_mutex_unlock(&sim->sim_mutex);

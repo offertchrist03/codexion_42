@@ -17,14 +17,12 @@ int	acquire_dongles(t_coder *coder, t_sim *sim)
 	while (get_status(sim) == RUNNING)
 	{
 		lock_dongles(coder);
-		if (coder->first->is_held == FALSE
-			&& coder->second->is_held == FALSE
+		if (coder->first->is_held == FALSE && coder->second->is_held == FALSE
 			&& has_heap_priority(coder->first, coder)
 			&& has_heap_priority(coder->second, coder)
 			&& coder->first->available_at <= get_rel_time(sim)
 			&& coder->second->available_at <= get_rel_time(sim)
-			&& has_finished(coder) == FALSE
-		)
+			&& has_finished(coder) == FALSE)
 		{
 			log_coder(coder, TAKE_DONGLE);
 			log_coder(coder, TAKE_DONGLE);

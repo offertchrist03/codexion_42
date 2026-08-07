@@ -18,8 +18,8 @@ static void	invalid_args(int err)
 
 	s = NULL;
 	if (err == -1)
-		s = ("number_of_coders: should >= 2 [1]\n" \
-			"compiles_required: should >= 1 [6]\n");
+		s = ("number_of_coders: should >= 2 [1]\n"
+				"compiles_required: should >= 1 [6]\n");
 	else if (err == -10)
 		s = "number_of_coders: should >= 2 [1]\n";
 	else if (err == -11)
@@ -66,10 +66,11 @@ static int	is_args_valid(t_arguments **args)
 
 static int	is_all_numercic(char **argv)
 {
-	int i;
+	int	i;
 
 	i = 1;
-	while (i < 8) {
+	while (i < 8)
+	{
 		if (!is_numeric(argv[i]))
 			return (FALSE);
 		i++;

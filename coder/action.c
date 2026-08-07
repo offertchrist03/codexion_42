@@ -15,12 +15,10 @@
 static void	action_compile(t_coder *coder, t_sim *sim)
 {
 	log_coder(coder, COMPILE);
-
 	pthread_mutex_lock(&coder->coder_mutex);
 	coder->last_compile_start = get_rel_time(sim);
 	coder->deadline = coder->last_compile_start + sim->arg->burnout;
 	pthread_mutex_unlock(&coder->coder_mutex);
-
 	busy_sleep(sim->arg->compile * 1000);
 }
 
@@ -43,20 +41,17 @@ static void	release_dongles(t_coder *coder, t_sim *sim)
 {
 	pthread_mutex_lock(&coder->first->dongle_mutex);
 	coder->first->is_held = FALSE;
-	coder->first->available_at = get_rel_time(
-			sim) + sim->arg->cooldown;
+	coder->first->available_at = get_rel_time(sim) + sim->arg->cooldown;
 	pthread_mutex_unlock(&coder->first->dongle_mutex);
-
 	pthread_mutex_lock(&coder->second->dongle_mutex);
 	coder->second->is_held = FALSE;
-	coder->second->available_at = get_rel_time(
-			sim) + sim->arg->cooldown;
+	coder->second->available_at = get_rel_time(sim) + sim->arg->cooldown;
 	pthread_mutex_unlock(&coder->second->dongle_mutex);
 }
 
-void action_coder(t_coder *coder)
+void	action_coder(t_coder *coder)
 {
-	t_sim *sim;
+	t_sim	*sim;
 
 	sim = coder->sim;
 	action_compile(coder, sim);

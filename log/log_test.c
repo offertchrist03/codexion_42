@@ -14,7 +14,7 @@
 
 void	log_text(t_sim *sim, int hide_time, char *s, int color)
 {
-	char *col;
+	char	*col;
 
 	if (!s | !TEST)
 		return ;
@@ -83,7 +83,8 @@ void	show_dongle(t_sim *sim, t_dongle *dongle)
 
 void	show_coder(t_coder *coder, pthread_mutex_t *print_mutex)
 {
-	long long deadline;
+	long long	deadline;
+
 	if (!TEST)
 		return ;
 	if (!coder)
@@ -97,8 +98,7 @@ void	show_coder(t_coder *coder, pthread_mutex_t *print_mutex)
 	}
 	pthread_mutex_lock(print_mutex);
 	printf("%s", COLOR_BRIGHT_YELLOW);
-	printf("- Coder ID-%d ( %d compiles) - ", coder->id,
-		coder->compile_count);
+	printf("- Coder ID-%d ( %d compiles) - ", coder->id, coder->compile_count);
 	printf("[ first: (%d) %p | second: (%d) %p ]", coder->first->id,
 		coder->first, coder->second->id, coder->second);
 	deadline = coder->last_compile_start + coder->sim->arg->burnout;
