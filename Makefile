@@ -5,14 +5,14 @@
 #                                                      +:+ +:+         +:+     #
 #   By: christoffert <christoffert@student.42antanana+#+  +:+       +#+        #
 #                                                  +#+#+#+#+#+   +#+           #
-#   Created: 0026/06/04 16:18:14 by #                   #+#    #+#             #
-#   Updated: 2026/08/07 14:15:53 by christoffert       ###   ########.fr       #
+#   Created: 0026/06/04 16:18:14 by #+#                 #+#    #+#             #
+#   Updated: 2026/08/07 16:44:35 by christoffert       ###   ########.fr       #
 #                                                                              #
 # **************************************************************************** #
 
 NAME=	codexion
 
-CC=		cc -pthread -g -fsanitize=thread
+CC=		cc -pthread
 FLAGS=	-Wall -Wextra -Werror
 RM=		rm -rf
 

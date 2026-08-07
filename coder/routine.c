@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 11:39:41 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 14:17:00 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/07 16:36:06 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,15 @@ void *coder_routine(void *arg)
 		pthread_cond_wait(&sim->sim_cond, &sim->sim_mutex);
 	pthread_mutex_unlock(&sim->sim_mutex);
 
-	while (coder->compile_count < sim->arg->number_of_coders
-			&& sim->status == RUNNING)
+	while (get_compile(coder) < sim->arg->number_of_coders
+			&& get_status(sim) == RUNNING)
 	{
 		if (sim->arg->number_of_coders == 1)
-			busy_sleep((sim->arg->burnout + 3000) * 1000);
+		{
+			log_coder(coder, TAKE_DONGLE);
+			busy_sleep((sim->arg->burnout + 3000) * MS_IN_US);
+			break;
+		}
 		if (acquire_dongles(coder, sim) == FAIL)
 			break;
 		action_coder(coder);

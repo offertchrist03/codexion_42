@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 14:36:22 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 11:20:20 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/07 16:34:36 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,9 @@ static int	is_args_valid(t_arguments **args)
 	valid = 1;
 	if (!args || !(*args))
 		valid = 0;
-	if ((*args)->number_of_coders < 2 && (*args)->compiles_required < 1)
+	if ((*args)->number_of_coders < 1 && (*args)->compiles_required < 1)
 		valid = -1;
-	else if ((*args)->number_of_coders < 2)
+	else if ((*args)->number_of_coders < 1)
 		valid = -10;
 	else if ((*args)->compiles_required < 1)
 		valid = -11;

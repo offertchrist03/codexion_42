@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 16:37:22 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 14:21:37 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/07 16:26:05 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@
 # define TRUE 1
 # define FALSE 0
 
-# define TEST 1
+# define TEST 0
 
 # define MIN_TIME 0
 # define ZERO_CODERS 2
@@ -67,6 +67,7 @@ typedef struct s_arguments
 struct						s_dongle
 {
 	int						id;
+	pthread_cond_t			dongle_cond;
 	pthread_mutex_t			dongle_mutex;
 	pthread_mutex_t			heap_mutex;
 	t_coder					*heap[2];
@@ -151,6 +152,7 @@ void	unlock_dongles(t_coder *coder);
 int	acquire_dongles(t_coder *coder, t_sim *sim);
 
 // coder
+int get_compile(t_coder *coder);
 int has_finished(t_coder *coder);
 int has_burned(t_coder *coder);
 void	push_coders(t_sim *sim);

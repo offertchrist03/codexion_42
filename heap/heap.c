@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 15:07:23 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 14:09:07 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/07 16:05:20 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,13 +71,8 @@ void	heap_push(t_dongle *dongle, t_coder *coder, t_sim *sim)
 	{
 		if (coder->deadline <= dongle->heap[0]->deadline)
 		{
-			if (coder->deadline == dongle->heap[0]->deadline == coder->id < dongle->heap[0]->id)
-			{
-				dongle->heap[1] = dongle->heap[0];
-				dongle->heap[0] = coder;
-			}
-			else
-				dongle->heap[1] = coder;
+			dongle->heap[1] = dongle->heap[0];
+			dongle->heap[0] = coder;
 		}
 		else
 			dongle->heap[1] = coder;

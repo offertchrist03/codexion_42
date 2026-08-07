@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 15:02:37 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 15:54:23 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/07 16:11:36 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ void *monitor_routine(void *arg)
 			break;
 		if (check_burnout(sim) == TRUE)
 			break;
-		busy_sleep(1000);
+		busy_sleep(MS_IN_US);
 	}
 	return (NULL);
 }

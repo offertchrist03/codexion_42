@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 12:24:43 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 14:19:20 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/07 16:11:13 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ int	acquire_dongles(t_coder *coder, t_sim *sim)
 	while (get_status(sim) == RUNNING)
 	{
 		lock_dongles(coder);
-		if (!coder->first->is_held
-			&& !coder->second->is_held
+		if (coder->first->is_held == FALSE
+			&& coder->second->is_held == FALSE
 			&& has_heap_priority(coder->first, coder)
 			&& has_heap_priority(coder->second, coder)
 			&& coder->first->available_at <= get_rel_time(sim)
@@ -36,7 +36,7 @@ int	acquire_dongles(t_coder *coder, t_sim *sim)
 			return (SUCCESS);
 		}
 		unlock_dongles(coder);
-		busy_sleep(1000);
+		busy_sleep(MS_IN_US);
 	}
 	return (FAIL);
 }

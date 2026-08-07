@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 13:36:13 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 14:21:27 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/07 16:25:51 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,4 +64,15 @@ int has_burned(t_coder *coder)
 		burned = TRUE;
 	pthread_mutex_unlock(&coder->coder_mutex);
 	return (burned);
+}
+
+int get_compile(t_coder *coder)
+{
+	int compile;
+
+	compile = 0;
+	pthread_mutex_lock(&coder->coder_mutex);
+	compile = coder->compile_count;
+	pthread_mutex_unlock(&coder->coder_mutex);
+	return (compile);
 }
