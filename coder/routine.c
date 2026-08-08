@@ -13,7 +13,7 @@
 #include "../codexion.h"
 #include <pthread.h>
 
-static void routine_loop(t_coder *coder, t_sim *sim)
+static void	routine_loop(t_coder *coder, t_sim *sim)
 {
 	while (has_finished(coder) == FALSE && get_status(sim) == RUNNING)
 	{
@@ -27,7 +27,7 @@ static void routine_loop(t_coder *coder, t_sim *sim)
 			break ;
 		action_coder(coder);
 		if (has_finished(coder) == TRUE)
-			break;
+			break ;
 		heap_push(coder->first, coder, sim);
 		heap_push(coder->second, coder, sim);
 	}

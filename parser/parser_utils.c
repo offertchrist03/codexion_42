@@ -12,7 +12,7 @@
 
 #include "../codexion.h"
 
-long long validate_num(long long n)
+long long	validate_num(long long n)
 {
 	if (n < 0)
 		return (-1);
@@ -21,7 +21,7 @@ long long validate_num(long long n)
 	return (n);
 }
 
-long long validate_time(long long t)
+long long	validate_time(long long t)
 {
 	if (t < MIN_TIME || t > MAX_TIME)
 		return (-1);

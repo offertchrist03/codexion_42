@@ -140,8 +140,8 @@ int							init_simulation(t_sim *sim, t_arguments *arg);
 int							destroy_simulation(t_sim *sim);
 
 // parser
-long long validate_num(long long n);
-long long validate_time(long long t);
+long long					validate_num(long long n);
+long long					validate_time(long long t);
 
 t_arguments					*parser(int argc, char **argv);
 
