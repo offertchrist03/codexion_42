@@ -5,8 +5,8 @@
 #                                                      +:+ +:+         +:+     #
 #   By: christoffert <christoffert@student.42antanana+#+  +:+       +#+        #
 #                                                  +#+#+#+#+#+   +#+           #
-#   Created: 0026/06/04 16:18:14 by #+#                 #+#    #+#             #
-#   Updated: 2026/08/07 16:44:35 by christoffert       ###   ########.fr       #
+#   Created: 0026/06/04 16:18:14 by +#                  #+#    #+#             #
+#   Updated: 2026/08/08 11:02:40 by christoffert       ###   ########.fr       #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,23 +18,24 @@ RM=		rm -rf
 
 SRCS= \
 ./main.c \
-./heap/heap.c \
 ./heap/deadlock.c \
-./init_cleanup/init.c \
+./heap/heap.c \
 ./init_cleanup/cleanup.c \
+./init_cleanup/init.c \
 ./log/log_test.c \
 ./log/log.c \
 ./sim/thread.c \
 ./sim/monitor.c \
 ./sim/setter_getter.c \
 ./coder/action.c \
-./coder/routine.c \
 ./coder/coder_helper.c \
-./dongle/lock_dongles.c \
+./coder/routine.c \
 ./dongle/dongle_helper.c \
+./dongle/lock_dongles.c \
 ./parser/parser.c \
+./parser/parser_utils.c \
 ./utils/utils.c \
-./utils/time.c \
+./utils/time.c
 
 OBJS=	$(SRCS:.c=.o)
 

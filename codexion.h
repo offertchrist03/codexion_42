@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 16:37:22 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 16:26:05 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/08 11:11:53 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@
 # define TEST 0
 
 # define MIN_TIME 0
+# define MAX_TIME 7200000
+
 # define ZERO_CODERS 2
 # define MS_IN_US 1000
 # define MS_IN_NS 1000000
@@ -138,6 +140,9 @@ int							init_simulation(t_sim *sim, t_arguments *arg);
 int							destroy_simulation(t_sim *sim);
 
 // parser
+long long validate_num(long long n);
+long long validate_time(long long t);
+
 t_arguments					*parser(int argc, char **argv);
 
 // heap

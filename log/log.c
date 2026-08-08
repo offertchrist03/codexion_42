@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 10:46:13 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 10:52:48 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/08 11:05:46 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,7 @@
 
 void	log_coder(t_coder *coder, char *s)
 {
-	int	stop;
-
-	usleep(1);
-	stop = 0;
-	pthread_mutex_lock(&coder->sim->sim_mutex);
-	if (coder->sim->status == STOPPED)
-		stop = 1;
-	pthread_mutex_unlock(&coder->sim->sim_mutex);
-	if (stop == 1)
+	if (get_status(coder->sim) == STOPPED)
 		return ;
 	pthread_mutex_lock(&coder->sim->print_mutex);
 	printf("%lld %i %s\n", get_rel_time(coder->sim), coder->id, s);

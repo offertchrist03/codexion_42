@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 14:36:22 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 16:34:36 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/08 11:04:06 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static void	invalid_args(int err)
 	else if (err == -11)
 		s = "compiles_required: should >= 1 [6]\n";
 	else if (err == -2)
-		s = "Time must be >= 0 (ms) [2-5, 7]]\n";
+		s = "Time must be valid (in ms) [2-5, 7]]\n";
 	else if (err == -3)
 		s = "For scheduler, choose: fifo or edf [8]\n";
 	else if (err == -4)
@@ -87,13 +87,13 @@ t_arguments	*parser(int argc, char **argv)
 	args = malloc(sizeof(t_arguments));
 	if (!args || !is_all_numercic(argv))
 		return (NULL);
-	args->number_of_coders = ft_atol(argv[1]);
-	args->burnout = ft_atol(argv[2]);
-	args->compile = ft_atol(argv[3]);
-	args->debug = ft_atol(argv[4]);
-	args->refactor = ft_atol(argv[5]);
-	args->compiles_required = ft_atol(argv[6]);
-	args->cooldown = ft_atol(argv[7]);
+	args->number_of_coders = validate_num(ft_atol(argv[1]));
+	args->burnout = validate_time(ft_atol(argv[2]));
+	args->compile = validate_time(ft_atol(argv[3]));
+	args->debug = validate_time(ft_atol(argv[4]));
+	args->refactor = validate_time(ft_atol(argv[5]));
+	args->compiles_required = validate_num(ft_atol(argv[6]));
+	args->cooldown = validate_time(ft_atol(argv[7]));
 	if (strcmp(argv[8], "edf") == 0)
 		args->use_edf = 1;
 	else if (strcmp(argv[8], "fifo") == 0)
