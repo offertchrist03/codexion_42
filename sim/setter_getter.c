@@ -24,15 +24,15 @@ int	get_status(t_sim *sim)
 	return (status);
 }
 
-void set_status(t_sim *sim, int status)
+void	set_status(t_sim *sim, int status)
 {
-    pthread_mutex_lock(&sim->sim_mutex);
-    sim->status = status;
-    pthread_mutex_unlock(&sim->sim_mutex);
-    if (status == STOPPED)
-    {
-        pthread_mutex_lock(&sim->table_mutex);
-        pthread_cond_broadcast(&sim->table_cond);
-        pthread_mutex_unlock(&sim->table_mutex);
-    }
+	pthread_mutex_lock(&sim->sim_mutex);
+	sim->status = status;
+	pthread_mutex_unlock(&sim->sim_mutex);
+	if (status == STOPPED)
+	{
+		pthread_mutex_lock(&sim->table_mutex);
+		pthread_cond_broadcast(&sim->table_cond);
+		pthread_mutex_unlock(&sim->table_mutex);
+	}
 }

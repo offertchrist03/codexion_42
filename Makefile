@@ -6,19 +6,18 @@
 #   By: christoffert <christoffert@student.42antanana+#+  +:+       +#+        #
 #                                                  +#+#+#+#+#+   +#+           #
 #   Created: 0026/06/04 16:18:14 by #                   #+#    #+#             #
-#   Updated: 2026/08/08 12:31:11 by christoffert       ###   ########.fr       #
+#   Updated: 2026/08/08 13:08:15 by christoffert       ###   ########.fr       #
 #                                                                              #
 # **************************************************************************** #
 
 NAME=	codexion
 
-CC=		cc -pthread -fsanitize=thread
+CC=		cc -pthread
 FLAGS=	-Wall -Wextra -Werror
 RM=		rm -rf
 
 SRCS= \
 ./main.c \
-./heap/deadlock.c \
 ./heap/heap.c \
 ./init_cleanup/cleanup.c \
 ./init_cleanup/init.c \
@@ -31,7 +30,6 @@ SRCS= \
 ./coder/coder_helper.c \
 ./coder/routine.c \
 ./dongle/dongle_helper.c \
-./dongle/lock_dongles.c \
 ./parser/parser.c \
 ./parser/parser_utils.c \
 ./utils/utils.c \

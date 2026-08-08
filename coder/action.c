@@ -37,15 +37,15 @@ static void	action_refactor(t_coder *coder, t_sim *sim)
 	pthread_mutex_unlock(&coder->coder_mutex);
 }
 
-void release_dongles(t_coder *coder, t_sim *sim)
+void	release_dongles(t_coder *coder, t_sim *sim)
 {
-    pthread_mutex_lock(&sim->table_mutex);
-    coder->first->is_held = FALSE;
-    coder->first->available_at = get_rel_time(sim) + sim->arg->cooldown;
-    coder->second->is_held = FALSE;
-    coder->second->available_at = get_rel_time(sim) + sim->arg->cooldown;
-    pthread_cond_broadcast(&sim->table_cond);
-    pthread_mutex_unlock(&sim->table_mutex);
+	pthread_mutex_lock(&sim->table_mutex);
+	coder->first->is_held = FALSE;
+	coder->first->available_at = get_rel_time(sim) + sim->arg->cooldown;
+	coder->second->is_held = FALSE;
+	coder->second->available_at = get_rel_time(sim) + sim->arg->cooldown;
+	pthread_cond_broadcast(&sim->table_cond);
+	pthread_mutex_unlock(&sim->table_mutex);
 }
 
 void	action_coder(t_coder *coder)
