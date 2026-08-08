@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/01/21 08:59:04 by mahendri          #+#    #+#             */
-/*   Updated: 2026/08/08 10:50:18 by christoffert     ###   ########.fr       */
+/*   Created: 2026/08/08 12:38:18 by christoffer       #+#    #+#             */
+/*   Updated: 2026/08/08 12:38:27 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

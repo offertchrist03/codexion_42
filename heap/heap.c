@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 15:07:23 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 16:05:20 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/08 12:08:36 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,11 +58,12 @@ void	heap_pop_coder(t_dongle *dongle, t_coder *coder)
 
 void	heap_push(t_dongle *dongle, t_coder *coder, t_sim *sim)
 {
-	pthread_mutex_lock(&dongle->heap_mutex);
+	pthread_mutex_lock(&sim->table_mutex);
 	if (dongle->heap[0] == NULL)
 	{
 		dongle->heap[0] = coder;
-		pthread_mutex_unlock(&dongle->heap_mutex);
+		pthread_cond_broadcast(&sim->table_cond);
+		pthread_mutex_unlock(&sim->table_mutex);
 		return ;
 	}
 	if (sim->arg->use_edf == 0)
@@ -77,5 +78,6 @@ void	heap_push(t_dongle *dongle, t_coder *coder, t_sim *sim)
 		else
 			dongle->heap[1] = coder;
 	}
-	pthread_mutex_unlock(&dongle->heap_mutex);
+	pthread_cond_broadcast(&sim->table_cond);
+	pthread_mutex_unlock(&sim->table_mutex);
 }

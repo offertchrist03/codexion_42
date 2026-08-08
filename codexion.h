@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 16:37:22 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/08 11:11:53 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/08 11:59:15 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,6 @@ typedef struct s_arguments
 struct						s_dongle
 {
 	int						id;
-	pthread_cond_t			dongle_cond;
-	pthread_mutex_t			dongle_mutex;
 	pthread_mutex_t			heap_mutex;
 	t_coder					*heap[2];
 	int						is_held;
@@ -106,9 +104,11 @@ struct						s_sim
 	int						status;
 	pthread_t				monitor_thread;
 	pthread_mutex_t			print_mutex;
-	pthread_mutex_t			sim_mutex;
 	pthread_mutex_t			time_mutex;
+	pthread_mutex_t			sim_mutex;
 	pthread_cond_t			sim_cond;
+	pthread_mutex_t			table_mutex;
+	pthread_cond_t			table_cond;
 	t_coder					*coders;
 	t_dongle				*dongles;
 };

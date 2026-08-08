@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 11:39:39 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 14:24:35 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/08 11:59:37 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,6 @@ static t_dongle	*gen_dongles(t_sim *sim, t_arguments *arg)
 		dongles[i].available_at = 0;
 		dongles[i].heap[0] = NULL;
 		dongles[i].heap[1] = NULL;
-		pthread_mutex_init(&dongles[i].dongle_mutex, NULL);
 		pthread_mutex_init(&dongles[i].heap_mutex, NULL);
 		i++;
 	}
@@ -68,10 +67,12 @@ int	init_simulation(t_sim *sim, t_arguments *arg)
 	sim->arg = arg;
 	sim->start_ms = get_time_in_ms();
 	sim->status = PAUSED;
-	pthread_mutex_init(&sim->sim_mutex, NULL);
 	pthread_mutex_init(&sim->print_mutex, NULL);
 	pthread_mutex_init(&sim->time_mutex, NULL);
+	pthread_mutex_init(&sim->sim_mutex, NULL);
 	pthread_cond_init(&sim->sim_cond, NULL);
+	pthread_mutex_init(&sim->table_mutex, NULL);
+	pthread_cond_init(&sim->table_cond, NULL);
 	sim->coders = gen_coders(sim, arg);
 	sim->dongles = gen_dongles(sim, arg);
 	if (!sim->coders || !sim->dongles)

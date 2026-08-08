@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 11:31:24 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/07 14:14:00 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/08 11:56:09 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,16 +37,15 @@ static void	action_refactor(t_coder *coder, t_sim *sim)
 	pthread_mutex_unlock(&coder->coder_mutex);
 }
 
-static void	release_dongles(t_coder *coder, t_sim *sim)
+void release_dongles(t_coder *coder, t_sim *sim)
 {
-	pthread_mutex_lock(&coder->first->dongle_mutex);
-	coder->first->is_held = FALSE;
-	coder->first->available_at = get_rel_time(sim) + sim->arg->cooldown;
-	pthread_mutex_unlock(&coder->first->dongle_mutex);
-	pthread_mutex_lock(&coder->second->dongle_mutex);
-	coder->second->is_held = FALSE;
-	coder->second->available_at = get_rel_time(sim) + sim->arg->cooldown;
-	pthread_mutex_unlock(&coder->second->dongle_mutex);
+    pthread_mutex_lock(&sim->table_mutex);
+    coder->first->is_held = FALSE;
+    coder->first->available_at = get_rel_time(sim) + sim->arg->cooldown;
+    coder->second->is_held = FALSE;
+    coder->second->available_at = get_rel_time(sim) + sim->arg->cooldown;
+    pthread_cond_broadcast(&sim->table_cond);
+    pthread_mutex_unlock(&sim->table_mutex);
 }
 
 void	action_coder(t_coder *coder)

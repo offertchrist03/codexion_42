@@ -6,13 +6,13 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 14:36:22 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/08 11:04:06 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/08 11:51:33 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../codexion.h"
 
-static void	invalid_args(int err)
+static void	invalid_arg(int err)
 {
 	char	*s;
 
@@ -35,31 +35,31 @@ static void	invalid_args(int err)
 	log_error(1, s);
 }
 
-static int	is_args_valid(t_arguments **args)
+static int	is_arg_valid(t_arguments **arg)
 {
 	int	valid;
 
 	valid = 1;
-	if (!args || !(*args))
+	if (!arg || !(*arg))
 		valid = 0;
-	if ((*args)->number_of_coders < 1 && (*args)->compiles_required < 1)
+	if ((*arg)->number_of_coders < 1 && (*arg)->compiles_required < 1)
 		valid = -1;
-	else if ((*args)->number_of_coders < 1)
+	else if ((*arg)->number_of_coders < 1)
 		valid = -10;
-	else if ((*args)->compiles_required < 1)
+	else if ((*arg)->compiles_required < 1)
 		valid = -11;
-	if ((*args)->burnout < MIN_TIME || (*args)->compile < MIN_TIME
-		|| (*args)->debug < MIN_TIME || (*args)->refactor < MIN_TIME
-		|| (*args)->cooldown < MIN_TIME)
+	if ((*arg)->burnout < MIN_TIME || (*arg)->compile < MIN_TIME
+		|| (*arg)->debug < MIN_TIME || (*arg)->refactor < MIN_TIME
+		|| (*arg)->cooldown < MIN_TIME)
 		valid = -2;
-	if ((*args)->use_edf == -1)
+	if ((*arg)->use_edf == -1)
 		valid = -3;
 	if (MIN_TIME < 0)
 		valid = -4;
 	if (valid != 1)
 	{
-		free((*args));
-		invalid_args(valid);
+		free((*arg));
+		invalid_arg(valid);
 	}
 	return (valid);
 }
@@ -78,29 +78,39 @@ static int	is_all_numercic(char **argv)
 	return (TRUE);
 }
 
+static void	assign_values(t_arguments **arg, char **argv)
+{
+	(*arg)->number_of_coders = validate_num(ft_atol(argv[1]));
+	(*arg)->burnout = validate_time(ft_atol(argv[2]));
+	(*arg)->compile = validate_time(ft_atol(argv[3]));
+	(*arg)->debug = validate_time(ft_atol(argv[4]));
+	(*arg)->refactor = validate_time(ft_atol(argv[5]));
+	(*arg)->compiles_required = validate_num(ft_atol(argv[6]));
+	(*arg)->cooldown = validate_time(ft_atol(argv[7]));
+	if (strcmp(argv[8], "edf") == 0)
+		(*arg)->use_edf = 1;
+	else if (strcmp(argv[8], "fifo") == 0)
+		(*arg)->use_edf = 0;
+	else
+		(*arg)->use_edf = -1;
+}
+
 t_arguments	*parser(int argc, char **argv)
 {
-	t_arguments	*args;
+	t_arguments	*arg;
 
 	if (argc != 9)
 		log_error(1, NULL);
-	args = malloc(sizeof(t_arguments));
-	if (!args || !is_all_numercic(argv))
+	arg = malloc(sizeof(t_arguments));
+	if (!arg)
 		return (NULL);
-	args->number_of_coders = validate_num(ft_atol(argv[1]));
-	args->burnout = validate_time(ft_atol(argv[2]));
-	args->compile = validate_time(ft_atol(argv[3]));
-	args->debug = validate_time(ft_atol(argv[4]));
-	args->refactor = validate_time(ft_atol(argv[5]));
-	args->compiles_required = validate_num(ft_atol(argv[6]));
-	args->cooldown = validate_time(ft_atol(argv[7]));
-	if (strcmp(argv[8], "edf") == 0)
-		args->use_edf = 1;
-	else if (strcmp(argv[8], "fifo") == 0)
-		args->use_edf = 0;
-	else
-		args->use_edf = -1;
-	if (is_args_valid(&args) == 0)
+	if (!is_all_numercic(argv))
+	{
+		free(arg);
 		return (NULL);
-	return (args);
+	}
+	assign_values(&arg, argv);
+	if (is_arg_valid(&arg) == 0)
+		return (NULL);
+	return (arg);
 }
