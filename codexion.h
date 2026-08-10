@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 16:37:22 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/08 11:59:15 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/10 17:41:32 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,29 +14,14 @@
 # define CODEXION_H
 
 # include "colors.h"
-# include "log.h"
+# include "constant.h"
+
 # include <pthread.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
 # include <sys/time.h>
 # include <unistd.h>
-
-# define FAIL -1
-# define NONE 0
-# define SUCCESS 1
-
-# define TRUE 1
-# define FALSE 0
-
-# define TEST 0
-
-# define MIN_TIME 0
-# define MAX_TIME 7200000
-
-# define ZERO_CODERS 2
-# define MS_IN_US 1000
-# define MS_IN_NS 1000000
 
 /*
 ** Forward declarations
@@ -89,10 +74,6 @@ struct						s_coder
 	long long				deadline;
 	t_sim					*sim;
 };
-
-# define STOPPED -1
-# define PAUSED 0
-# define RUNNING 1
 
 /*
 ** Global simulation
@@ -159,7 +140,7 @@ void						unlock_dongles(t_coder *coder);
 int							acquire_dongles(t_coder *coder, t_sim *sim);
 
 // coder
-int							get_compile(t_coder *coder);
+int							get_deadline(t_coder *coder);
 int							has_finished(t_coder *coder);
 int							has_burned(t_coder *coder);
 void						push_coders(t_sim *sim);
@@ -171,5 +152,8 @@ int							get_status(t_sim *sim);
 void						set_status(t_sim *sim, int status);
 void						*monitor_routine(void *arg);
 int							launch_simulation(t_sim *sim);
+
+// animation
+void	slide_text(int width, char *s, int count, long long usec);
 
 #endif

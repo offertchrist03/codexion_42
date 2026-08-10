@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 10:46:13 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/08 11:05:46 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/09 09:06:39 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,10 @@ void	log_error(int show_usage, const char *s)
 	if (show_usage > 0)
 	{
 		printf("%sError!%s\n", COLOR_BRIGHT_RED, COLOR_RESET);
-		printf("Usage:\n./codexion ");
+		printf("%sUsage:\n./codexion ", COLOR_YELLOW);
 		printf("number_of_coders time_to_burnout time_to_compile ");
 		printf("time_to_debug time_to_refactor number_of_compiles_required ");
-		printf("dongle_cooldown scheduler(fifo/edf)\n");
+		printf("dongle_cooldown scheduler(fifo/edf)\n%s", COLOR_RESET);
 	}
 	if (s)
 		printf("%s\n", s);

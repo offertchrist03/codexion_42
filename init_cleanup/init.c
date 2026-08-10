@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 11:39:39 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/08 13:05:30 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/09 09:07:36 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ int	init_simulation(t_sim *sim, t_arguments *arg)
 
 	sim->arg = arg;
 	init_helper(sim);
-	sim->start_ms = get_time_in_ms();
+	sim->start_ms = 0;
 	sim->status = PAUSED;
 	sim->coders = gen_coders(sim, arg);
 	sim->dongles = gen_dongles(sim, arg);

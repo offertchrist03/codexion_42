@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 15:02:37 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/08 10:56:10 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/08/09 09:09:03 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,9 @@ void	*monitor_routine(void *arg)
 	pthread_cond_broadcast(&sim->sim_cond);
 	pthread_mutex_unlock(&sim->sim_mutex);
 	log_text(sim, 1, "You can pass !", SUCCESS);
+	if (TEST)
+		busy_sleep(MS_IN_US * MS_IN_US);
+	sim->start_ms = get_time_in_ms();
 	while (get_status(sim) == RUNNING)
 	{
 		if (check_finished(sim) == TRUE)

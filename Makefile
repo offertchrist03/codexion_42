@@ -5,8 +5,8 @@
 #                                                      +:+ +:+         +:+     #
 #   By: christoffert <christoffert@student.42antanana+#+  +:+       +#+        #
 #                                                  +#+#+#+#+#+   +#+           #
-#   Created: 0026/06/04 16:18:14 by #                   #+#    #+#             #
-#   Updated: 2026/08/08 13:08:15 by christoffert       ###   ########.fr       #
+#   Created: 0026/06/04 16:18:14 by #+#                 #+#    #+#             #
+#   Updated: 2026/08/10 17:43:32 by christoffert       ###   ########.fr       #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,6 +21,7 @@ SRCS= \
 ./heap/heap.c \
 ./init_cleanup/cleanup.c \
 ./init_cleanup/init.c \
+./log/animated.c \
 ./log/log_test.c \
 ./log/log.c \
 ./sim/thread.c \
