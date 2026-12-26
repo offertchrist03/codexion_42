@@ -6,15 +6,15 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 09:10:19 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/10 17:46:34 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/12/26 23:02:25 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../codexion.h"
 
-static int ft_strlen(char *s)
+static int	ft_strlen(char *s)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (s[i])
@@ -22,10 +22,10 @@ static int ft_strlen(char *s)
 	return (i);
 }
 
-static void ft_charset(char **s, char c, int size)
+static void	ft_charset(char **s, char c, int size)
 {
-	char *str;
-	int i;
+	char	*str;
+	int		i;
 
 	str = *s;
 	i = 0;
@@ -37,7 +37,7 @@ static void ft_charset(char **s, char c, int size)
 	str[i] = '\0';
 }
 
-static void loop_filler(char *s, char *filled, int *i, int *idx)
+static void	loop_filler(char *s, char *filled, int *i, int *idx)
 {
 	while (s[*idx])
 	{
@@ -47,16 +47,16 @@ static void loop_filler(char *s, char *filled, int *i, int *idx)
 	}
 }
 
-static char *filler(int width, int index, char *s, char c, int pad)
+static char	*filler(int width, int index, char *s, int pad)
 {
-	char *filled;
-	int i;
-	int idx;
+	char	*filled;
+	int		i;
+	int		idx;
 
 	filled = malloc((width + 1) * sizeof(char));
 	if (!filled)
 		return (NULL);
-	ft_charset(&filled, c, width);
+	ft_charset(&filled, '.', width);
 	i = 0;
 	idx = index;
 	while (i < (pad))
@@ -76,25 +76,25 @@ static char *filler(int width, int index, char *s, char c, int pad)
 
 void	slide_text(int width, char *s, int count, long long usec)
 {
-	int end;
-	int i;
-	int slen;
-	int pad = 0;
+	int	end;
+	int	i;
+	int	slen;
+	int	pad;
 
-	i = 0;
+	pad = 0;
+	i = -1;
 	slen = ft_strlen(s);
 	end = 0;
 	while (end != count)
 	{
-		filler(width, i, s, '.', pad);
+		filler(width, i, s, pad);
 		usleep(usec);
 		if (pad > 0)
 		{
 			i--;
 			pad--;
 		}
-		i++;
-		if (i == slen)
+		if (i++ == slen)
 		{
 			i = 0;
 			pad = width - slen;

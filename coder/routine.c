@@ -6,12 +6,11 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 11:39:41 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/08 11:07:55 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/12/26 22:56:57 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../codexion.h"
-#include <pthread.h>
 
 static void	routine_loop(t_coder *coder, t_sim *sim)
 {

@@ -6,12 +6,11 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 13:36:13 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/09 08:55:04 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/12/26 22:57:42 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../codexion.h"
-#include <pthread.h>
 
 void	push_coders(t_sim *sim)
 {

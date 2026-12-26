@@ -6,12 +6,11 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 14:12:25 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/10 17:49:11 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/12/26 22:57:15 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-#include "constant.h"
 
 int	main(int argc, char **argv)
 {

@@ -6,7 +6,7 @@
 /*   By: christoffert <christoffert@student.42antana+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 11:32:00 by christoffer       #+#    #+#             */
-/*   Updated: 2026/08/10 17:43:09 by christoffert     ###   ########.fr       */
+/*   Updated: 2026/12/26 23:02:44 by christoffert     ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
